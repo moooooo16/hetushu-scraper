@@ -39,5 +39,9 @@ class Book:
     chapters: tuple[Chapter, ...]
 
     @property
+    def cover_url(self) -> str:
+        return f"{HOST}/book/cover.pic/cover_{self.book_id}.jpg"
+
+    @property
     def word_count(self) -> int:
         return sum(c.word_count for c in self.chapters)

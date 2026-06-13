@@ -71,16 +71,16 @@ async def download_book(book_id: int, concurrency: int, headless: bool) -> Book:
 def main() -> None:
     parser = argparse.ArgumentParser(
         description="Download book pages from the website",
-        epilog="Example: uv run download_book.py 8880 --concurrency 6 --headless",
+        epilog="Example: uv run download_book.py 8880 --concurrency 6 --no-headless",
     )
     parser.add_argument("book_id", type=int, help="Book ID to download")
     parser.add_argument(
         "--concurrency", type=int, default=4, help="Number of concurrent downloads (default: %(default)s)"
     )
-    parser.add_argument("--headless", action="store_true", help="Run browser in headless mode")
+    parser.add_argument("--no-headless", action="store_true", help="Run browser in non-headless mode (show window)")
     args = parser.parse_args()
 
-    book = asyncio.run(download_book(args.book_id, args.concurrency, headless=args.headless))
+    book = asyncio.run(download_book(args.book_id, args.concurrency, headless=not args.no_headless))
 
     out = write_epub(book, OUTPUT_ROOT / f"{book.title}.epub")
     print(f"\n完成: {out} ({out.stat().st_size / 1024:.1f} KB, {book.word_count} 字)")

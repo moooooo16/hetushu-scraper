@@ -3,9 +3,19 @@
 from html import escape
 from pathlib import Path
 
+import httpx
 from ebooklib import epub
 
 from .models import Book
+
+
+def _fetch_cover(url: str) -> bytes | None:
+    try:
+        resp = httpx.get(url, timeout=30, follow_redirects=True)
+        resp.raise_for_status()
+        return resp.content
+    except Exception:
+        return None
 
 
 def write_epub(book: Book, output: Path) -> Path:
@@ -17,6 +27,11 @@ def write_epub(book: Book, output: Path) -> Path:
 
     spine: list = ["nav"]
     toc: list = []
+
+    cover_bytes = _fetch_cover(book.cover_url)
+    if cover_bytes:
+        eb.set_cover("cover.jpg", cover_bytes)
+        spine.insert(0, "cover")
 
     for chapter in book.chapters:
         item = epub.EpubHtml(
