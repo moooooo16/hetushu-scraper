@@ -1,0 +1,34 @@
+[project]
+name = "hetushu-scraper"
+version = "0.1.0"
+description = "并发抓取和图书 (hetushu.com) 全本小说,带增量缓存与 EPUB 导出"
+readme = "README.md"
+requires-python = ">=3.14"
+authors = [{ name = "moooooo16", email = "78249781+moooooo16@users.noreply.github.com" }]
+license = { text = "MIT" }
+keywords = ["scraper", "epub", "playwright", "hetushu", "novel"]
+dependencies = [
+    "browserforge>=1.2.4",
+    "curl-cffi>=0.15.0",
+    "ebooklib>=0.20",
+    "httpx>=0.28.1",
+    "msgspec>=0.21.1",
+    "patchright>=1.60.1",
+    "playwright>=1.60.0",
+    "scrapling>=0.4.9",
+]
+
+[project.scripts]
+get-book = "download_book:main"
+clean-cache = "clean_cache:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["hetushu"]
+force-include = { "download_book.py" = "download_book.py", "clean_cache.py" = "clean_cache.py" }
+
+[tool.uv]
+package = true
