@@ -23,7 +23,7 @@ uv run playwright install chromium
 uv run get-book 293
 
 # 调并发 + 后台跑
-uv run get-book 293 --concurrency 6 --headless
+uv run get-book 293 --concurrency 6
 
 # 清缓存里早期版本夹带的广告(不重抓,只擦文本)
 uv run clean-cache 293 --dry-run
