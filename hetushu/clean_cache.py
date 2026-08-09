@@ -12,8 +12,6 @@
 """
 
 import argparse
-import json
-from dataclasses import asdict
 from pathlib import Path
 
 from hetushu import Chapter, ChapterCache, clean_paragraph

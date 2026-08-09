@@ -19,16 +19,15 @@ dependencies = [
 ]
 
 [project.scripts]
-get-book = "download_book:main"
-clean-cache = "clean_cache:main"
+get-book = "hetushu.download_book:main"
+clean-cache = "hetushu.clean_cache:main"
 
 [build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
 
-[tool.hatch.build.targets.wheel]
+[tool.setuptools]
 packages = ["hetushu"]
-force-include = { "download_book.py" = "download_book.py", "clean_cache.py" = "clean_cache.py" }
 
 [tool.uv]
 package = true

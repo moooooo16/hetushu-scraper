@@ -77,7 +77,9 @@ def main() -> None:
     parser.add_argument(
         "--concurrency", type=int, default=4, help="Number of concurrent downloads (default: %(default)s)"
     )
-    parser.add_argument("--no-headless", action="store_true", help="Run browser in non-headless mode (show window)")
+    parser.add_argument(
+        "--no-headless", action="store_true", help="Run browser in non-headless mode (show window)"
+    )
     args = parser.parse_args()
 
     book = asyncio.run(download_book(args.book_id, args.concurrency, headless=not args.no_headless))
