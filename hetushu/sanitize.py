@@ -30,6 +30,7 @@ _FULLWIDTH_MAP = str.maketrans(
 # 用 re.IGNORECASE 处理 Hetushu / HETUSHU
 # 和*图*书 / 和-图-书 / 和_图_书 — 中间用任意非汉字字符分隔
 _AD_PATTERN = re.compile(r"hetushu|和[^一-鿿]图[^一-鿿]书", re.IGNORECASE)
+_REMOVE_PATTERN = re.compile("和图书")
 
 
 def clean_paragraph(text: str) -> str:
@@ -40,4 +41,6 @@ def clean_paragraph(text: str) -> str:
 
     # 慢路径:按行切,逐行判定
     kept = [line for line in normalized.split("\n") if not _AD_PATTERN.search(line)]
-    return "".join(kept).strip()
+    cleaned = [re.sub(_REMOVE_PATTERN, "", line) for line in kept]
+
+    return "".join(cleaned).strip()
